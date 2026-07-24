@@ -1,7 +1,7 @@
 const { Client } = require("pg")
 
 const client = new Client({
-    connectionString: "postgres://admin:admin123@localhost:5432/clientes",
+    connectionString: "postgres://postgres:admin123@localhost:5432/Evaluacionmod5",
 })
 
 const setupDB = async () => {
@@ -23,7 +23,6 @@ const setupDB = async () => {
         `)
 
         console.log("Base de datos inicializada con éxito")
-
     } catch (error) {
         console.error(error)
     } finally {

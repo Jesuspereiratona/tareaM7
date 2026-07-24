@@ -46,6 +46,28 @@
         })
 
     </script>
+    <h1>Lista de Clientes</h1>
+    <ul id="lista-clientes"></ul>
+    <p id="error-clientes" style="color: red;"></p>
+
+    <script>
+        fetch("http://localhost:3000/clientes")
+            .then(res => {
+                if (!res.ok) throw new Error("Error al obtener los datos")
+                return res.json()
+            })
+            .then(json => {
+                const lista = document.getElementById("lista-clientes")
+                json.data.forEach(c => {
+                    const li = document.createElement("li")
+                    li.textContent = `${c.nombre} - RUT: ${c.rut} - Edad: ${c.edad}`
+                    lista.appendChild(li)
+                })
+            })
+            .catch(err => {
+                document.getElementById("error-clientes").textContent = "No se pudieron cargar los datos: " + err.message
+            })
+    </script>
 </body>
 
 </html>

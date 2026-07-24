@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Finanzas Personales</title>
+</head>
+<body>
+    <h1>Finanzas Personales</h1>
+    <table id="tabla" border="1">
+        <thead>
+            <tr><th>ID</th><th>Descripción</th><th>Monto</th><th>Tipo</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+    <p id="error" style="color: red;"></p>
+
+    <script>
+        const tbody = document.getElementById("tbody")
+        const errorMsg = document.getElementById("error")
+
+        fetch("http://localhost:3001/finanzas")
+            .then(res => {
+                if (!res.ok) throw new Error("Error al obtener los datos")
+                return res.json()
+            })
+            .then(json => {
+                json.data.forEach(item => {
+                    const fila = document.createElement("tr")
+                    fila.innerHTML = `<td>${item.id}</td><td>${item.descripcion}</td><td>${item.monto}</td><td>${item.tipo}</td>`
+                    tbody.appendChild(fila)
+                })
+            })
+            .catch(err => {
+                errorMsg.textContent = "No se pudieron cargar los datos: " + err.message
+            })
+    </script>
+</body>
+</html>
